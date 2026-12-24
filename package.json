@@ -1,0 +1,41 @@
+{
+  "name": "teachiq",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "electron:compile": "tsc -p electron/tsconfig.json",
+    "app": "npm run electron:compile && electron electron/dist/main.js",
+    "app:package": "npm run electron:compile && electron-builder --mac dir",
+    "test": "node --experimental-vm-modules --test tests/*.mjs",
+    "typecheck": "tsc --noEmit --incremental false",
+    "demo:capture": "node scripts/demo/capture.mjs",
+    "live:capture": "node scripts/live/capture.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.67.0",
+    "nanoid": "^5.1.6",
+    "next": "15.5.9",
+    "openai": "^6.15.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "electron": "^43.1.0",
+    "electron-builder": "^26.15.3",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.9",
+    "react-test-renderer": "19.1.0",
+    "tailwindcss": "^4",
+    "tsx": "^4.23.0",
+    "typescript": "^5"
+  },
+  "license": "MIT"
+}
